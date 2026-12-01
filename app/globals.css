@@ -142,7 +142,7 @@ textarea:focus-visible {
 }
 .hero__main { position: relative; min-width: 0; padding-bottom: 10px; }
 .hero__portrait { position: relative; margin: 0; --portrait-size: min(clamp(220px, 25vw, 320px), 100%); }
-.hero__portrait img { display: block; width: var(--portrait-size); height: var(--portrait-size); margin: 0 auto; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; object-position: 55% 34%; filter: saturate(0.78); }
+.hero__portrait img { display: block; width: var(--portrait-size); height: auto; aspect-ratio: 1; margin: 0 auto; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; object-position: 55% 34%; filter: saturate(0.78); }
 .hero__portrait::after { position: absolute; top: 9px; left: 50%; z-index: -1; width: var(--portrait-size); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid var(--cobalt); border-radius: 50%; content: ""; }
 .hero__portrait figcaption { margin-top: 17px; color: var(--muted); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
 .hero__portrait figcaption span { color: var(--warning); padding: 0 5px; }
