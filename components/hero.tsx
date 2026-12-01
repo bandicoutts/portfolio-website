@@ -3,17 +3,20 @@ import Image from 'next/image'
 function BillingArtifact() {
   return (
     <div className="billing-art" aria-label="Illustrative business service bill showing an included landline that was not charged">
-      <div className="bill-paper">
-        <div className="bill-topline"><span>ACCOUNT REVIEW</span><span>BUSINESS BUNDLE</span></div>
-        <div className="bill-heading">Business service statement</div>
-        <div className="bill-ref">Illustrative monthly rates</div>
-        <div className="bill-table" role="table" aria-label="Included services compared with charges">
-          <div className="bill-row bill-row--head" role="row"><span role="columnheader">Bundle line</span><span role="columnheader">Expected</span><span role="columnheader">Billed</span></div>
-          <div className="bill-row" role="row"><span role="cell">Business broadband</span><strong role="cell">NZ$79</strong><strong role="cell">NZ$79</strong></div>
-          <div className="bill-row bill-row--flagged" role="row"><span role="cell">Business landline</span><strong role="cell">NZ$20</strong><strong role="cell"><em className="bill-zero">NZ$0</em></strong></div>
-          <div className="bill-row bill-row--total" role="row"><strong role="cell">Monthly total</strong><strong role="cell">NZ$99</strong><strong role="cell">NZ$79</strong></div>
+      <div className="bill-stack">
+        <div className="bill-undersheet" aria-hidden="true" />
+        <div className="bill-paper">
+          <div className="bill-topline"><span>ACCOUNT REVIEW</span><span>BUSINESS BUNDLE</span></div>
+          <div className="bill-heading">Business service statement</div>
+          <div className="bill-ref">Illustrative monthly rates</div>
+          <div className="bill-table" role="table" aria-label="Included services compared with charges">
+            <div className="bill-row bill-row--head" role="row"><span role="columnheader">Bundle line</span><span role="columnheader">Expected</span><span role="columnheader">Billed</span></div>
+            <div className="bill-row" role="row"><span role="cell">Business broadband</span><strong role="cell">NZ$79</strong><strong role="cell">NZ$79</strong></div>
+            <div className="bill-row bill-row--flagged" role="row"><span role="cell">Business landline</span><strong role="cell">NZ$20</strong><strong role="cell"><em className="bill-zero">NZ$0</em></strong></div>
+            <div className="bill-row bill-row--total" role="row"><strong role="cell">Monthly total</strong><strong role="cell">NZ$99</strong><strong role="cell">NZ$79</strong></div>
+          </div>
+          <div className="bill-foot">One example from a 1,500-account review</div>
         </div>
-        <div className="bill-foot">One example from a 1,500-account review</div>
       </div>
       <div className="billing-result" aria-label="Investigation cost NZ$12,000, revenue recovered NZ$700,000 in three months, 58 times return">
         <div><span>Investigation + fix</span><strong>NZ$12K</strong><small>delivery cost</small></div>
