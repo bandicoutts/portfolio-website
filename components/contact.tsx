@@ -6,7 +6,7 @@ import { submitContact } from '@/app/actions/contact'
 const EMAIL_RE = /\S+@\S+\.\S+/
 
 function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' })
   const [touched, setTouched] = useState({ name: false, email: false, message: false })
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -62,6 +62,16 @@ function ContactForm() {
 
   return (
     <form className="contact__form" onSubmit={handleSubmit}>
+      <div className="hp-field" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={set('website')}
+        />
+      </div>
       <div className="field">
         <label htmlFor="contact-name">Name</label>
         <input
@@ -70,6 +80,7 @@ function ContactForm() {
           onChange={set('name')}
           onBlur={blur('name')}
           autoComplete="name"
+          maxLength={100}
         />
         {errors.name && <span className="field__error">{errors.name}</span>}
       </div>
@@ -82,6 +93,7 @@ function ContactForm() {
           onChange={set('email')}
           onBlur={blur('email')}
           autoComplete="email"
+          maxLength={254}
         />
         {errors.email && <span className="field__error">{errors.email}</span>}
       </div>
@@ -93,6 +105,7 @@ function ContactForm() {
           value={form.message}
           onChange={set('message')}
           onBlur={blur('message')}
+          maxLength={2000}
         />
         {errors.message && <span className="field__error">{errors.message}</span>}
       </div>

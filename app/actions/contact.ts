@@ -5,17 +5,30 @@ import { Resend } from 'resend'
 const resend = new Resend(process.env.RESEND_API_KEY)
 const contactToEmail = process.env.CONTACT_TO_EMAIL
 
+const LIMITS = { name: 100, email: 254, message: 2000 }
+
 interface ContactPayload {
   name: string
   email: string
   message: string
+  website: string
 }
 
 export async function submitContact(data: ContactPayload): Promise<{ success: boolean; error?: string }> {
-  const { name, email, message } = data
+  const { name, email, message, website } = data
+
+  // Honeypot: humans never see or fill this field. Pretend success so
+  // bots cannot learn the trap from the response.
+  if (website.trim()) {
+    return { success: true }
+  }
 
   if (!name.trim() || !email.trim() || !message.trim()) {
     return { success: false, error: 'Add your name, email and a short message.' }
+  }
+
+  if (name.length > LIMITS.name || email.length > LIMITS.email || message.length > LIMITS.message) {
+    return { success: false, error: 'That message is longer than the form allows. Try a shorter version.' }
   }
 
   if (!/\S+@\S+\.\S+/.test(email)) {

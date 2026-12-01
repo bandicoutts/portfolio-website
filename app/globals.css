@@ -141,8 +141,6 @@ textarea:focus-visible {
   gap: clamp(32px, 7vw, 100px);
 }
 .hero__main { position: relative; min-width: 0; padding-bottom: 10px; }
-.hero__byline { margin: 24px 0 0; font-size: 11px; font-weight: 600; line-height: 1.4; }
-.hero__byline small { color: var(--muted); font-size: 9px; font-weight: 400; }
 .hero__portrait { position: relative; margin: 0; --portrait-size: min(clamp(220px, 25vw, 320px), 100%); }
 .hero__portrait img { display: block; width: var(--portrait-size); height: var(--portrait-size); margin: 0 auto; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; object-position: 55% 34%; filter: saturate(0.78); }
 .hero__portrait::after { position: absolute; top: 9px; left: 50%; z-index: -1; width: var(--portrait-size); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid var(--cobalt); border-radius: 50%; content: ""; }
@@ -470,13 +468,15 @@ textarea:focus-visible {
 .contact { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .contact__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; border-top: 1px solid var(--cobalt); padding: clamp(48px, 6vw, 70px) 0 clamp(62px, 7vw, 84px); }
 .contact__lead { grid-column: 1 / 7; }
-.contact__lead .kick { display: block; margin-bottom: 12px; color: var(--cobalt); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 9px; }
+.contact__lead .kick { display: block; margin-bottom: 12px; color: var(--cobalt); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; }
 .contact__lead h2 { margin: 0; font-size: clamp(44px, 5.5vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; text-wrap: balance; }
 .contact__lead p { max-width: 42ch; margin: 22px 0 0; color: var(--copy); font-size: 15px; line-height: 1.6; }
 .elsewhere { margin-top: 28px; color: var(--muted); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 12px; line-height: 2.2; }
 .elsewhere a { border-bottom: 1px solid var(--cobalt); color: var(--ink); }
 .contact__form { grid-column: 8 / 13; display: flex; flex-direction: column; gap: 24px; padding-top: 24px; }
 .field { position: relative; }
+/* Honeypot: visually removed but present in the DOM; real users never see it. */
+.hp-field { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .field label { display: block; margin-bottom: 7px; color: var(--muted); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; }
 .field input,
 .field textarea { width: 100%; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); padding: 6px 0 9px; font-size: 14px; resize: vertical; }
@@ -662,7 +662,7 @@ textarea:focus-visible {
   .integration-results { gap: 8px; }
   .integration-results strong { font-size: clamp(20px, 6vw, 27px); }
   .integration-results__accepted strong { font-size: clamp(18px, 5vw, 23px); }
-  .scotland-map { width: min(92%, 215px); }
+  .case--scotland .scotland-map { width: min(100%, 380px); }
 
   .role { grid-template-columns: 1fr; gap: 14px; margin-bottom: 37px; padding-bottom: 37px; }
   .project,
