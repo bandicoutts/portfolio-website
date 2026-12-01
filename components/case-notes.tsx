@@ -79,6 +79,7 @@ function ScotlandRollout() {
 export function CaseNotes() {
   return (
     <section className="case-notes" id="record" aria-label="Selected product work">
+        <h2 className="sr-only">Selected product work</h2>
       <article className="case case--scotland" aria-labelledby="scotland-title-heading">
         <div className="case__copy">
           <h3 id="scotland-title-heading">Photo-based dermatology across Scotland</h3>

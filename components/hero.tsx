@@ -47,7 +47,7 @@ function Introduction() {
         </div>
       </div>
       <figure className="hero__portrait">
-        <Image src="/7819-0750.jpg" alt="David Flynn-Coutts" width={820} height={547} priority />
+        <Image src="/7819-0750.jpg" alt="David Flynn-Coutts" width={820} height={547} sizes="(max-width: 1040px) 290px, 320px" priority />
       </figure>
     </section>
   )
