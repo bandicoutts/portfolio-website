@@ -4,7 +4,6 @@ import { useEffect } from 'react'
 import Link from 'next/link'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { Button } from '@/components/ui/button'
 
 interface ErrorLayoutProps {
   error: Error & { digest?: string }
@@ -32,13 +31,11 @@ export function ErrorLayout({
           <h1 id="error-title">{title}</h1>
           <p>{message}</p>
           <div className="plain-page__actions">
-            <Button onClick={reset} variant="primary" className="plain-button">
+            <button className="plain-button" type="button" onClick={reset}>
               Try again
-            </Button>
-            <Link href="/">
-              <Button variant="secondary" className="plain-button plain-button--secondary">
-                Back to the homepage
-              </Button>
+            </button>
+            <Link className="plain-button plain-button--secondary" href="/">
+              Back to the homepage
             </Link>
           </div>
         </section>

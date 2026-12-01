@@ -6,16 +6,13 @@ export default function BlogLoading() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-12">
-            <h1 className="text-4xl font-bold tracking-tight text-zinc-100 mb-3">Notes</h1>
-            <p className="text-base text-zinc-400">
-              Loading any published notes.
-            </p>
-          </div>
+      <main className="plain-page">
+        <section className="plain-page__inner">
+          <span className="plain-page__kicker">Notes</span>
+          <h1>Notes</h1>
+          <p>Loading any published notes.</p>
           <BlogPageSkeleton />
-        </div>
+        </section>
       </main>
       <Footer />
     </>

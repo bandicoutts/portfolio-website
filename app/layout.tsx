@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
-import { Newsreader, Schibsted_Grotesk, Spline_Sans_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ThemeProvider } from "@/components/theme-provider";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
@@ -51,9 +43,9 @@ export const metadata: Metadata = {
     siteName: "David Flynn-Coutts Portfolio",
     images: [
       {
-        url: "/7819-0750.jpg",
-        width: 400,
-        height: 400,
+        url: "/og.jpg",
+        width: 1200,
+        height: 800,
         alt: "David Flynn-Coutts",
       },
     ],
@@ -63,7 +55,7 @@ export const metadata: Metadata = {
     title: "David Flynn-Coutts | Senior Product Manager",
     description:
       "Auckland product manager with eight years in telecommunications and health technology.",
-    images: ["/7819-0750.jpg"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,
@@ -84,15 +76,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${newsreader.variable} ${schibsted.variable} ${splineMono.variable}`}
-    >
-      <body suppressHydrationWarning>
-        <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
+    <html lang="en" className={`${schibsted.variable} ${splineMono.variable}`}>
+      <body>
+        {children}
         <SpeedInsights />
       </body>
     </html>

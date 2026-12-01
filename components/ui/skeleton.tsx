@@ -1,27 +1,25 @@
 export function Skeleton({ className = '' }: { className?: string }) {
-  return (
-    <div className={`animate-pulse bg-zinc-800 rounded ${className}`} />
-  )
+  return <div className={`skeleton ${className}`} />
 }
 
 export function BlogPostSkeleton() {
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-4">
-        <Skeleton className="h-4 w-24" />
-        <Skeleton className="h-4 w-20" />
+    <div className="skeleton-list">
+      <div className="skeleton-meta">
+        <Skeleton className="skeleton-line skeleton-line--w24" />
+        <Skeleton className="skeleton-line skeleton-line--w20" />
       </div>
-      <Skeleton className="h-8 w-3/4" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-5/6" />
+      <Skeleton className="skeleton-line skeleton-line--h8 skeleton-line--w75" />
+      <Skeleton className="skeleton-line skeleton-line--w100" />
+      <Skeleton className="skeleton-line skeleton-line--w83" />
     </div>
   )
 }
 
 export function BlogPageSkeleton() {
   return (
-    <div className="space-y-12">
-      {[1, 2, 3].map((i) => (
+    <div className="skeleton-list skeleton-list--loose">
+      {[1, 2, 3].map(i => (
         <BlogPostSkeleton key={i} />
       ))}
     </div>
