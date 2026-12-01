@@ -1,118 +1,95 @@
-# David Flynn-Coutts Portfolio
+# David Flynn-Coutts, Senior Product Manager
 
-Personal portfolio site for [flynncoutts.com](https://flynncoutts.com), also available at [david.flynncoutts.com](https://david.flynncoutts.com).
+Personal portfolio at [flynncoutts.com](https://flynncoutts.com), also served at
+[david.flynncoutts.com](https://david.flynncoutts.com).
 
-The site is a single-page, editorial portfolio for Senior Product Manager roles. It leads with a sharp hero, quantified experience, two shipped projects, and a contact form.
+A single-page, editorial portfolio for senior product roles in Auckland. It opens with a direct
+headline and origin story, four case studies in deliberate order (NHS Scotland dermatology,
+clinical AI, One NZ billing, GP integrations), a four-role experience timeline, two shipped side
+projects, and a contact form.
 
-## Tech Stack
+## Tech
 
-- Next.js 15 App Router
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Resend for the contact form
+- Next.js 15 (App Router), React 19, TypeScript
+- Hand-written CSS: one stylesheet (`app/globals.css`), no CSS framework
+- Resend for the contact form (honeypot + length caps, sent via a server action)
 - Vercel Speed Insights
+- Deployed on Vercel
 
-## Getting Started
-
-Install dependencies:
+## Getting started
 
 ```bash
 npm install
+npm run dev      # http://localhost:3000
 ```
 
-Run the development server:
+Other scripts:
 
 ```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Scripts
-
-```bash
-npm run dev      # Start local development server
-npm run build    # Create production build
-npm run start    # Start production server after build
-npm run lint     # Run ESLint
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint     # ESLint
 ```
 
 ## Environment
 
-The contact form sends email through Resend. Local development and production need:
+The contact form sends email through Resend and needs:
 
 ```bash
 RESEND_API_KEY=...
 CONTACT_TO_EMAIL=...
 ```
 
-The server action is in `app/actions/contact.ts`. It sends from `contact@flynncoutts.com` to the private `CONTACT_TO_EMAIL` destination and uses the submitted email as `replyTo`.
+The server action lives in `app/actions/contact.ts`.
 
-## Content Map
+## Where content lives
 
-Most homepage content is hardcoded in React components:
+Homepage copy is intentionally hardcoded in React components:
 
-- `components/hero.tsx` - hero headline, lead copy, portrait, outcome ledger
-- `components/experience.tsx` - work experience and metrics
-- `components/portfolio.tsx` - Stayright and Halve project copy, links, images
-- `components/contact.tsx` - contact section and form UI copy
-- `components/footer.tsx` - footer links and copyright
-- `components/navigation.tsx` - masthead and page index links
+- `components/hero.tsx` - hero headline, intro, portrait, and the billing case study artifact
+- `components/case-notes.tsx` - the four case studies (Scotland, clinical AI, billing, GP integrations) and their illustrative diagrams
+- `components/experience.tsx` - the four-role experience timeline
+- `components/portfolio.tsx` - Stayright and Halve project cards
+- `components/contact.tsx` - contact section and form
+- `components/navigation.tsx`, `components/footer.tsx` - masthead and footer
 
-Site metadata, canonical domain, Open Graph copy, and fonts live in `app/layout.tsx`.
+Metadata, fonts, and Open Graph live in `app/layout.tsx`; `app/sitemap.ts` and `app/robots.ts`
+use `https://flynncoutts.com`.
 
-The sitemap and robots entries use `https://flynncoutts.com`:
+Static assets in `public/`: portrait (`7819-0750.jpg`), project screenshots (`stayright.png`,
+`parity.png`), the rebuilt Scotland locator SVG (`scotland-locator.svg`), the downloadable CV, and
+the social share image.
 
-- `app/sitemap.ts`
-- `app/robots.ts`
+## Visual QA harness
 
-## Assets
+`tools/` holds a Playwright harness built during a full visual review of the site:
 
-Static files live in `public/`.
+- `node tools/visual-audit.mjs` - measures overflow, clipped text, sub-10px type, low contrast,
+  and probes (headshot geometry, map size, stat containment) at 320 to 1920px
+- `node tools/breakpoint-sweep.mjs` - steps the viewport 1px at a time across the media-query
+  seams and flags layout jumps
+- `node tools/section-shots.mjs` - captures per-section and full-page screenshots at six widths
 
-Current key assets:
-
-- `public/7819-0750.jpg` - portrait used in the hero
-- `public/stayright.png` - Stayright project screenshot
-- `public/parity.png` - Halve project screenshot
-- `public/DavidFlynnCoutts_Resume.pdf` - downloadable CV
-
-The portfolio component expects the project screenshots at `/stayright.png` and `/parity.png`.
+All three default to the live deploy, so a run doubles as a deploy check; pass
+`--base http://localhost:3000` for a local dev server. Outputs land in `tools/output/` (gitignored).
+See `tools/README.md` for details.
 
 ## Blog
 
-The blog route exists, but there are no public posts at the moment.
-
-Posts are defined in `data/blog-posts.ts`. When that array is empty:
-
-- `/blog` shows the empty state
-- individual posts are unavailable
-- blog URLs are omitted from the sitemap
-
-Add posts by adding `BlogPost` entries to `data/blog-posts.ts`.
+A blog route exists but has no public posts yet. Posts are entries in `data/blog-posts.ts`;
+while that array is empty, `/blog` shows an empty state and post URLs stay out of the sitemap.
 
 ## Deployment
 
-The site is intended to deploy on Vercel from the GitHub repository:
+Pushing to `main` on GitHub deploys the production build through Vercel. Run `npm run lint` and
+`npm run build` before pushing meaningful changes.
 
-```text
-https://github.com/bandicoutts/portfolio-website
-```
+## Conventions
 
-Before pushing meaningful changes, run:
-
-```bash
-npm run lint
-npm run build
-```
-
-Pushing to `main` updates the production deployment through the connected Vercel project.
-
-## Notes For Future Edits
-
-- The current design is light, editorial, and typography-led.
-- Keep copy direct, specific, and proof-led.
-- Use `Stayright` with a lowercase `r`.
-- The correct public domain is `flynncoutts.com`; `david.flynncoutts.com` is also valid.
-- Avoid reintroducing old template assumptions such as placeholder projects, Typeform, education blocks, or a dark-mode toggle unless the site actually adds them again.
+- Copy is direct, specific, and proof-led: real numbers, named employers, no filler.
+- No em dashes or en dashes in site copy; use commas, colons, or parentheses.
+- Design language: light editorial print. Uppercase monospace labels at an 11px floor,
+  hand-built CSS "paper" illustrations with deliberate rotations, cobalt and orange accents.
+  Keep intentional details (rotations, offset ring behind the portrait) intact.
+- `Stayright` keeps its lowercase `r`.
+- The canonical public domain is `flynncoutts.com`; `david.flynncoutts.com` is also valid.

@@ -27,6 +27,7 @@
 # design / handoff docs
 HANDOFF.md
 .impeccable.md
+docs/competitive-teardown.md
 
 # debug
 npm-debug.log*
