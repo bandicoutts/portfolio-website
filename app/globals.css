@@ -127,7 +127,7 @@ textarea:focus-visible {
 .indexrow a:hover { color: var(--ink); }
 .indexrow a:hover::after,
 .indexrow a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.indexrow .nav-cv { color: var(--cobalt); }
+.indexrow .nav-cv { color: var(--cobalt); padding: 4px 8px; }
 
 /* Keep the personal introduction distinct from the featured billing story. */
 .hero {
@@ -147,7 +147,7 @@ textarea:focus-visible {
 .hero__portrait img { display: block; width: var(--portrait-size); height: var(--portrait-size); margin: 0 auto; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; object-position: 55% 34%; filter: saturate(0.78); }
 .hero__portrait::after { position: absolute; top: 9px; left: 50%; z-index: -1; width: var(--portrait-size); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid var(--cobalt); border-radius: 50%; content: ""; }
 .hero__portrait figcaption { margin-top: 17px; color: var(--muted); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
-.hero__portrait figcaption span { color: var(--orange); padding: 0 5px; }
+.hero__portrait figcaption span { color: var(--warning); padding: 0 5px; }
 .section-kicker,
 .case__eyebrow {
   margin: 0;
@@ -285,7 +285,7 @@ textarea:focus-visible {
 }
 .billing-feature__heading { max-width: 380px; }
 .billing-feature__heading .section-kicker { margin-top: 13px; color: var(--cobalt); }
-.billing-feature__heading .section-kicker span { padding: 0 3px; color: var(--orange); }
+.billing-feature__heading .section-kicker span { padding: 0 3px; color: var(--warning); }
 .billing-feature__heading h2 {
   margin: 0;
   font-size: clamp(34px, 4.5vw, 56px);
@@ -319,7 +319,7 @@ textarea:focus-visible {
 }
 .case__copy { grid-column: 8 / 13; grid-row: 1; max-width: 430px; }
 .case__eyebrow { margin-top: 12px; color: var(--cobalt); }
-.case__eyebrow span { padding: 0 3px; color: var(--orange); }
+.case__eyebrow span { padding: 0 3px; color: var(--warning); }
 .case__copy h3 { margin: 0; font-size: clamp(29px, 3.3vw, 43px); font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; text-wrap: balance; }
 .case__copy > p:not(.case__eyebrow) { max-width: 42ch; margin: 17px 0 0; color: var(--copy); font-size: 14px; line-height: 1.62; }
 .case__link { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; border-bottom: 1px solid var(--cobalt); padding: 12px 0 4px; color: var(--cobalt); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 12px; transition: gap 0.2s ease; }
@@ -368,7 +368,7 @@ textarea:focus-visible {
 }
 .artifact-label { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--rule-light); padding-bottom: 8px; color: var(--muted); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; }
 .artifact-label__text { flex: 1 1 auto; min-width: 0; }
-.artifact-label span:last-child { flex: 0 0 auto; color: var(--orange); }
+.artifact-label span:last-child { flex: 0 0 auto; color: var(--warning); }
 .waveform { height: 71px; display: flex; justify-content: center; align-items: center; gap: 3px; margin-top: 15px; overflow: hidden; }
 .waveform i { flex: 1 1 0; min-width: 2px; max-width: 3px; border-radius: 3px; background: var(--cobalt); }
 .waveform i:nth-child(4n),
@@ -399,7 +399,7 @@ textarea:focus-visible {
 .clinical-outcome strong { margin-top: 6px; font-size: clamp(20px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.08em; line-height: 1; white-space: nowrap; }
 .clinical-outcome em { color: var(--orange); font-size: 0.72em; font-style: normal; }
 .clinical-outcome small { margin-top: 6px; font-size: 11px; }
-.clinical-art__scribble { position: absolute; right: 9%; bottom: 1px; transform: rotate(-3deg); color: var(--orange); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; }
+.clinical-art__scribble { position: absolute; right: 9%; bottom: 1px; transform: rotate(-3deg); color: var(--warning); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; }
 .clinical-doc-art { position: relative; grid-column: 1 / 8; grid-row: 1; min-height: 350px; display: grid; grid-template-columns: minmax(150px, 1.15fr) 46px minmax(125px, 0.9fr); align-items: center; gap: 14px; padding: 28px 6px 42px; }
 .clinical-doc-art__paper { min-height: 220px; transform: rotate(-1.2deg); border: 1px solid var(--rule); background: repeating-linear-gradient(#fff 0 34px, rgba(21, 25, 35, 0.035) 34px 35px); padding: 18px 17px; box-shadow: 6px 8px 0 rgba(21, 25, 35, 0.045); }
 .clinical-doc-art__lines { display: flex; flex-direction: column; gap: 9px; margin: 24px 0 20px; }
