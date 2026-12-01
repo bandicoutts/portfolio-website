@@ -32,12 +32,14 @@ function Introduction() {
     <section className="hero" aria-label="Introduction">
       <div className="hero__main">
         <h1 className="hero__statement">
-          Product work<br />
-          <span>in the real world.</span>
+          Senior<br />
+          <span>Product Manager.</span>
         </h1>
         <p className="hero__intro">
-          Eight years building digital products across telecoms and health technology, most
-          recently clinical AI and integrations for the NHS.
+          Eight years building digital products across telecoms and regulated health technology,
+          most recently leading clinical AI and NHS integrations in the UK. I started in customer
+          service and call centres, which shaped how I work: understand the operational
+          constraints, fix the broken process, and keep the user experience straightforward.
         </p>
         <div className="text-links">
           <a className="tlink" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
@@ -51,14 +53,13 @@ function Introduction() {
   )
 }
 
-function FeaturedBillingStory() {
+export function FeaturedBillingStory() {
   return (
     <section className="billing-feature" aria-labelledby="billing-feature-title">
       <div className="billing-feature__heading">
         <h2 id="billing-feature-title">I found and corrected billing errors across 1,500 accounts.</h2>
-        <p className="section-kicker">Billing review <span>·</span> Telecoms</p>
-        <p>I worked with BI to spot billing trends, identify incorrectly charged accounts and coordinate proactive calls to correct plans. We balanced accurate pricing with customer experience, using one-off credits where appropriate.</p>
-        <a className="case__link" href="#experience">The role and context <span aria-hidden="true">↘</span></a>
+        <p className="section-kicker">Billing review <span>·</span> One NZ</p>
+        <p>Some business broadband customers were being billed for the wrong plans, and nobody knew the scale of the issue. I worked with BI to analyse the billing data, identified 1,500 affected accounts, and recommended a targeted fix instead of a full billing system rebuild. We corrected the plans, coordinated proactive outreach so customers heard from us first, and applied one-off credits where pricing could not be changed. The work also established a repeatable process for catching future billing discrepancies.</p>
       </div>
       <BillingArtifact />
     </section>
@@ -66,10 +67,5 @@ function FeaturedBillingStory() {
 }
 
 export function Hero() {
-  return (
-    <>
-      <Introduction />
-      <FeaturedBillingStory />
-    </>
-  )
+  return <Introduction />
 }

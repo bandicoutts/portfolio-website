@@ -142,10 +142,8 @@ textarea:focus-visible {
 }
 .hero__main { position: relative; min-width: 0; padding-bottom: 10px; }
 .hero__portrait { position: relative; margin: 0; --portrait-size: min(clamp(220px, 25vw, 320px), 100%); }
-.hero__portrait img { display: block; width: var(--portrait-size); height: auto; aspect-ratio: 1; margin: 0 auto; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; object-position: 55% 34%; filter: saturate(0.78); }
-.hero__portrait::after { position: absolute; top: 14px; left: 50%; z-index: -1; width: var(--portrait-size); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid var(--cobalt); border-radius: 50%; content: ""; }
-.hero__portrait figcaption { margin-top: 17px; color: var(--muted); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
-.hero__portrait figcaption span { color: var(--warning); padding: 0 5px; }
+.hero__portrait img { display: block; position: relative; z-index: 1; width: var(--portrait-size); height: auto; aspect-ratio: 1; margin: 0 auto; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; object-position: 55% 34%; filter: saturate(0.78); }
+.hero__portrait::after { position: absolute; top: 14px; left: 50%; z-index: 0; width: var(--portrait-size); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid var(--cobalt); border-radius: 50%; content: ""; }
 .section-kicker,
 .case__eyebrow {
   margin: 0;
@@ -303,6 +301,10 @@ textarea:focus-visible {
   font-size: 14px;
   line-height: 1.6;
 }
+/* Billing sits inside .case-notes as the third case study: the section
+   already provides max-width and gutters, so drop the band's own container
+   metrics and adopt the .case vertical rhythm. */
+.case-notes .billing-feature { max-width: none; margin: 0; padding: clamp(44px, 6vw, 76px) 0 0; }
 .billing-feature .billing-art { width: 100%; }
 
 /* Two different case-note layouts follow the featured billing story. */
@@ -324,8 +326,6 @@ textarea:focus-visible {
 .case__eyebrow span { padding: 0 3px; color: var(--warning); }
 .case__copy h3 { margin: 0; font-size: clamp(29px, 3.3vw, 43px); font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; text-wrap: balance; }
 .case__copy > p:not(.case__eyebrow) { max-width: 42ch; margin: 17px 0 0; color: var(--copy); font-size: 14px; line-height: 1.62; }
-.case__link { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; border-bottom: 1px solid var(--cobalt); padding: 12px 0 4px; color: var(--cobalt); font-family: var(--font-spline-mono), ui-monospace, monospace; font-size: 12px; transition: gap 0.2s ease; }
-.case__link:hover { gap: 12px; }
 
 /* Clinical workflow: real stages shown as a marked-up paper trail. */
 .case--clinical .case__copy { grid-column: 8 / 11; grid-row: 1; }
@@ -573,6 +573,7 @@ textarea:focus-visible {
   .billing-feature .billing-art { width: min(100%, 800px); margin: 0 auto; }
 
   .case { gap: 24px; padding: clamp(40px, 5.5vw, 60px) 0; }
+  .case-notes .billing-feature { padding: clamp(40px, 5.5vw, 60px) 0 0; }
   .clinical-art .clinical-flow { width: 100%; max-width: 640px; margin: 0 auto; }
   .case--clinical,
   .case--integration,

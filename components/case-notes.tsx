@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { FeaturedBillingStory } from './hero'
 
 function ClinicalFlow() {
   return (
@@ -77,13 +78,26 @@ function ScotlandRollout() {
 
 export function CaseNotes() {
   return (
-    <section className="case-notes" id="record" aria-label="Selected health technology work">
+    <section className="case-notes" id="record" aria-label="Selected product work">
+      <article className="case case--scotland" aria-labelledby="scotland-title-heading">
+        <div className="case__copy">
+          <h3 id="scotland-title-heading">Photo-based dermatology across Scotland</h3>
+          <p className="case__eyebrow">Digital dermatology <span>·</span> NHS Scotland</p>
+          <p>GPs photograph a skin condition and send it to a dermatologist for advice before deciding whether to refer the patient. Rolling this out nationwide meant integrating securely with Scotland&apos;s national login and patient-matching infrastructure, and bringing all 14 regional health boards on board. Active users nearly doubled from 4,000 to 7,000 in the first year, and the relationships built during the rollout led boards to adopt the platform for other clinical services.</p>
+        </div>
+        <aside className="scotland-results integration-results" aria-label="All 14 health boards, 2 million pounds in at-risk contracts retained, and Scottish revenue growth of 20 per cent over two years">
+          <div className="integration-results__volume"><span>Health boards</span><strong>14 / 14</strong></div>
+          <div className="integration-results__accepted"><span>At-risk contracts retained</span><strong>£2M</strong></div>
+          <div className="scotland-results__growth"><span>Revenue growth</span><strong>20%</strong><small>over two years</small></div>
+        </aside>
+        <ScotlandRollout />
+      </article>
+
       <article className="case case--clinical" aria-labelledby="clinical-title">
         <div className="case__copy">
           <h3 id="clinical-title">Automated Outcomes</h3>
-          <p className="case__eyebrow">Clinical AI <span>·</span> Outcome recording</p>
-          <p>I led the launch. It transcribed specialist advice calls and sent the transcripts to an internal AI tool that suggested an outcome. The resulting data gave commissioners evidence of the service’s value and helped support multiple contract renewals.</p>
-          <a className="case__link" href="#experience">The role and context <span aria-hidden="true">↘</span></a>
+          <p className="case__eyebrow">Clinical AI <span>·</span> NHS</p>
+          <p>Specialist advice calls only prove their value if the clinician records what happened next, and on one service almost none were being logged. I led the launch of an AI feature that transcribes the call and suggests a structured outcome for the clinician to confirm, replacing manual note-taking. Giving commissioners reliable outcome data proved the service&apos;s value and supported contract renewals.</p>
         </div>
         <aside className="clinical-outcome" aria-label="Recorded outcomes rose from 4 per cent to 97 per cent on one service">
           <span>Outcomes recorded</span>
@@ -93,33 +107,19 @@ export function CaseNotes() {
         <ClinicalFlow />
       </article>
 
+      <FeaturedBillingStory />
+
       <article className="case case--integration" aria-labelledby="integration-title">
         <div className="case__copy">
           <h3 id="integration-title">Clinical letters, straight into GP records</h3>
-          <p className="case__eyebrow">Clinical integration <span>·</span> GP records</p>
-          <p>I led the Docman Connect integration that automatically routed completed clinical correspondence into EMIS and SystmOne.</p>
-          <a className="case__link" href="#experience">The role and context <span aria-hidden="true">↘</span></a>
+          <p className="case__eyebrow">Clinical integration <span>·</span> NHS</p>
+          <p>Clinical correspondence has to be matched to the right patient record without manual filing or clinical safety risks. I led an integration with Docman Connect to route completed specialist letters automatically into the UK&apos;s two main GP record systems (EMIS and SystmOne). This meant designing the patient-matching logic and managing NHS clinical safety sign-off before rollout.</p>
         </div>
         <aside className="integration-results" aria-label="More than 800 documents sent each day, 96 per cent accepted">
           <div className="integration-results__volume"><span>Documents sent</span><strong>800+</strong><small>each day</small></div>
           <div className="integration-results__accepted"><span>Accepted</span><strong>96%</strong></div>
         </aside>
         <ClinicalDocumentFlow />
-      </article>
-
-      <article className="case case--scotland" aria-labelledby="scotland-title-heading">
-        <div className="case__copy">
-          <h3 id="scotland-title-heading">Photo-based dermatology across Scotland</h3>
-          <p className="case__eyebrow">Digital dermatology <span>·</span> Scotland</p>
-          <p>I led the rollout, connecting the service to national login and patient-matching systems.</p>
-          <a className="case__link" href="#experience">The role and context <span aria-hidden="true">↘</span></a>
-        </div>
-        <aside className="scotland-results integration-results" aria-label="All 14 health boards, 2 million pounds in at-risk contracts retained, and Scottish revenue growth of 20 per cent over two years">
-          <div className="integration-results__volume"><span>Health boards</span><strong>14 / 14</strong></div>
-          <div className="integration-results__accepted"><span>At-risk contracts retained</span><strong>£2M</strong></div>
-          <div className="scotland-results__growth"><span>Revenue growth</span><strong>20%</strong><small>over two years</small></div>
-        </aside>
-        <ScotlandRollout />
       </article>
     </section>
   )

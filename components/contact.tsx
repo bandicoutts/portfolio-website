@@ -125,7 +125,8 @@ export function Contact() {
           <h2 id="contact-title">Contact</h2>
           <p>
             I&apos;m looking for senior product roles in Auckland, particularly in health
-            technology, telecommunications and B2B software.
+            technology, telecommunications, or B2B software. If you&apos;re hiring or know of a
+            relevant team, feel free to get in touch.
           </p>
           <div className="elsewhere">
             <div>
