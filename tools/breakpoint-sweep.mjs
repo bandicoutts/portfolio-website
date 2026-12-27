@@ -40,11 +40,11 @@ async function snapshot(page) {
       return { y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), fs: parseFloat(getComputedStyle(el).fontSize) };
     };
     return {
-      h1: g('.hero__statement'),
-      flow: g('.clinical-flow'),
-      billing: g('.billing-feature'),
-      heroImg: g('.hero__portrait'),
-      nav: g('.indexrow'),
+      h1: g('.hero h1'),
+      flow: g('.viz-flow'),
+      billing: g('.bill-wrap'),
+      heroImg: g('.hero figure'),
+      nav: g('.nav'),
       sections: [...document.querySelectorAll('main section, section')].map((el) => {
         const r = el.getBoundingClientRect();
         return { y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };

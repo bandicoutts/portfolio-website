@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "title": "Design System: David Flynn-Coutts Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "canonical": "#52B788"
+      },
+      "text-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#F4F4F6"
+      },
+      "charcoal-ground": {
+        "role": "neutral",
+        "displayName": "Charcoal Ground",
+        "canonical": "#0F1013"
+      },
+      "charcoal-panel": {
+        "role": "neutral",
+        "displayName": "Charcoal Panel",
+        "canonical": "#17181D"
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#A2A7B0"
+      },
+      "flag-salmon": {
+        "role": "tertiary",
+        "displayName": "Flag Salmon",
+        "canonical": "#F0A58A"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Case study and project headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Case copy and supporting prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kickers, labels, buttons and small metadata."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-craft",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hero entrance rise-in and project image scale."
+      },
+      {
+        "name": "ease-state",
+        "value": "0.18s ease",
+        "purpose": "Hover and focus colour transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "1199px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action on the hero and contact form.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#contact\">Get in touch</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 16px 28px; border-radius: 10px; background: #52B788; color: #0F1013; font: 700 16px/1.2 Chivo, sans-serif; text-decoration: none; transition: background-color 0.18s ease; } .ds-btn-primary:hover { background: #95D5B2; } .ds-btn-primary:focus-visible { outline: 2px solid #95D5B2; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet companion action such as downloading the CV.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"/DavidFlynnCoutts_Resume.pdf\" download>Download CV</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 27px; border: 1.5px solid #3A3D45; border-radius: 10px; background: transparent; color: #F4F4F6; font: 600 16px/1.2 Chivo, sans-serif; text-decoration: none; transition: border-color 0.18s ease, color 0.18s ease; } .ds-btn-secondary:hover { border-color: #52B788; color: #95D5B2; } .ds-btn-secondary:focus-visible { outline: 2px solid #52B788; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form input and textarea inside the charcoal contact card.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Name</label><input id=\"ds-name\" class=\"ds-input\" placeholder=\"Your name\"></div>",
+      "css": ".ds-field { margin-bottom: 20px; } .ds-field label { display: block; margin-bottom: 8px; color: #A2A7B0; font: 600 13px/1.4 Chivo, sans-serif; } .ds-input { display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #26282E; border-radius: 10px; background: #101216; color: #F4F4F6; caret-color: #52B788; font: 400 15.5px/1.5 Chivo, sans-serif; } .ds-input::placeholder { color: #8A909C; } .ds-input:focus { border-color: #52B788; outline: none; box-shadow: 0 0 0 3px rgba(82,183,136,0.12); } .ds-input[aria-invalid=\"true\"] { border-color: #F0A58A; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Top bar with name, section anchors and CV download.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-name\" href=\"#top\">David Flynn-Coutts</a><nav class=\"ds-nav\"><a href=\"#work\">Work</a><a class=\"ds-cv\" href=\"/DavidFlynnCoutts_Resume.pdf\" download>Download CV</a></nav></header>",
+      "css": ".ds-topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 26px 0 22px; border-bottom: 1px solid #26282E; } .ds-name { color: #F4F4F6; font: 700 20px/1.2 Chivo, sans-serif; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; } .ds-nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } .ds-nav a { display: inline-flex; align-items: center; min-height: 24px; color: #A2A7B0; font: 500 15px/1.2 Chivo, sans-serif; text-decoration: none; } .ds-nav a:hover { color: #F4F4F6; } .ds-nav .ds-cv { color: #95D5B2; font-weight: 600; } @media (max-width: 640px) { .ds-topbar { flex-direction: column; align-items: flex-start; gap: 8px; } .ds-nav a { min-height: 44px; padding: 4px 0; } }"
+    },
+    {
+      "name": "Visualisation Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Shared surface for stats, pipelines, diagrams and bill comparisons.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-stat\">14/14</div><div class=\"ds-cap\">health boards onboard</div></div>",
+      "css": ".ds-panel { box-sizing: border-box; padding: 36px; border: 1px solid #26282E; border-radius: 16px; background: #17181D; } .ds-stat { color: #52B788; font: 800 40px/1.05 Chivo, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-cap { margin-top: 6px; color: #A2A7B0; font: 500 14px/1.5 Chivo, sans-serif; }"
+    },
+    {
+      "name": "Contact Card",
+      "kind": "card",
+      "refersTo": "contact-card",
+      "description": "Two-column closing panel holding the reach-out copy and real form.",
+      "html": "<section class=\"ds-contact\"><h2>Let's talk<span>.</span></h2><form class=\"ds-contact-form\"><button class=\"ds-btn-primary\" type=\"submit\">Send message</button></form></section>",
+      "css": ".ds-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 56px 64px; margin-top: 56px; border: 1px solid #26282E; border-radius: 20px; background: #17181D; } .ds-contact h2 { margin: 0 0 20px; color: #F4F4F6; font: 800 44px/1.05 Chivo, sans-serif; letter-spacing: -0.025em; } .ds-contact h2 span { color: #52B788; } @media (max-width: 860px) { .ds-contact { grid-template-columns: 1fr; gap: 40px; padding: 28px 22px; } }"
+    },
+    {
+      "name": "Project Frame",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Bordered screenshot frame linking to a live project.",
+      "html": "<a class=\"ds-shot\" href=\"https://stayright.vercel.app\" aria-label=\"Visit Stayright, opens in a new tab\"><img src=\"/stayright.png\" alt=\"Stayright absence and compliance dashboard\"></a>",
+      "css": ".ds-shot { display: block; box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #26282E; border-radius: 16px; background: #17181D; overflow: hidden; transition: border-color 0.2s ease; } .ds-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid #26282E; border-radius: 9px; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-shot:hover { border-color: #52B788; } .ds-shot:hover img { transform: scale(1.015); } .ds-shot:focus-visible { outline: 2px solid #52B788; outline-offset: 3px; }"
+    },
+    {
+      "name": "Case Link",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Inline project or back link with a forest underline.",
+      "html": "<a class=\"ds-link\" href=\"https://parity-web-rpwn.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Play Halve ↗</a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #95D5B2; font: 600 15px/1.4 Chivo, sans-serif; text-decoration: none; border-bottom: 1px solid rgba(149,213,178,0.4); transition: color 0.18s ease, border-color 0.18s ease; } .ds-link:hover { color: #52B788; border-color: #52B788; } .ds-link:focus-visible { outline: 2px solid #52B788; outline-offset: 3px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "After Dark, Forest",
+    "overview": "A dark, quiet room where a senior product manager's evidence is lit by one forest-green signal. The page reads like a considered case file: a bold opening statement, then four alternating rows that pair plain-language outcomes with one consistent panel grammar for diagrams and data. Nothing decorates; the visuals exist to make the work legible.\n\nThe world is deliberately dark-only. Black is the resting surface of a screen read in the evening after a workday, and the palette stays in the charcoal family so the single green accent can carry every link, metric and confirmation without competing colours. Photography is honest and rectangular, not clipped into badges or circles.\n\nRejected: the previous light paper world (cobalt and orange, hand-drawn rotated paper illustrations), glassmorphism, gradients, and multi-accent dashboard styling.",
+    "keyCharacteristics": [
+      "Charcoal ground with slightly lifted panels; no shadows.",
+      "One forest-green accent carries actions, key metrics, links and success.",
+      "Sparse salmon appears only for errors and \"incorrect\" states.",
+      "Chivo throughout, heavy display weights balanced by quiet muted body copy.",
+      "Panel visualisations share one bordered, rounded, flat-surface language."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Forest green is the only accent hue; it marks action, proof and success.",
+        "section": "colors"
+      },
+      {
+        "name": "The Salmon Means Wrong Rule",
+        "body": "Salmon appears only where something is an error or an incorrect figure, never as decoration.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep forest green as the only accent hue and reserve salmon for errors and incorrect states.",
+      "Do preserve the alternating copy/visual row rhythm for case studies and projects.",
+      "Do use tabular numerals for metrics, prices and dates.",
+      "Do keep touch targets at least 44px on mobile and visible forest focus rings everywhere.",
+      "Do keep copy direct and proof-led with no em or en dashes."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, glass effects or a second accent colour.",
+      "Don't reimplement the previous light paper world or reintroduce the cobalt and orange palette.",
+      "Don't shrink functional text below 12px.",
+      "Don't remove the visible focus rings or the reduced-motion guards.",
+      "Don't hush the proof copy: the live outcome figures are part of the design system's job."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "318fa6e0d7377dab0fcf9f9079975f62b6dfc454ba88ba5fec69c91f559867e8"
+  }
+}

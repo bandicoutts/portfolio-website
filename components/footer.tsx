@@ -1,21 +1,10 @@
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="footer__inner">
-        <div className="footer__col">
-          David Flynn-Coutts
-          <br />
-          Product manager in Auckland
-        </div>
-        <div className="footer__col">
-          <a href="https://flynncoutts.com">flynncoutts.com</a>
-          <br />
-          <a href="https://david.flynncoutts.com">david.flynncoutts.com</a>
-        </div>
-        <div className="footer__col">
-          © {new Date().getFullYear()}
-        </div>
-      </div>
+      <span>David Flynn-Coutts · Product manager</span>
+      <span>
+        <a href="https://flynncoutts.com">flynncoutts.com</a> · © {new Date().getFullYear()}
+      </span>
     </footer>
   )
 }

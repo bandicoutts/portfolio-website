@@ -43,7 +43,7 @@ export async function submitContact(data: ContactPayload): Promise<{ success: bo
     from: 'Portfolio Contact <contact@flynncoutts.com>',
     to: contactToEmail,
     replyTo: email,
-    subject: `Portfolio contact from ${name}`,
+    subject: `Portfolio contact from ${name.replace(/[\r\n]+/g, ' ').trim()}`,
     text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
   })
 

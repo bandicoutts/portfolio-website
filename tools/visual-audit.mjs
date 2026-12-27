@@ -60,7 +60,7 @@ async function auditAt(page, vw) {
         }
         n = n.parentElement;
       }
-      return stack ?? [245, 247, 249, 1]; // page background --paper
+      return stack ?? [15, 16, 19, 1]; // page background --ground
     };
     const ratio = (fg, bg) => {
       const l1 = lum(fg);
@@ -101,7 +101,7 @@ async function auditAt(page, vw) {
     // Overflows inside the illustration subtrees (rotations are intentional;
     // threshold 2px like the baseline audit, but with explicit sides).
     const artOverflows = [];
-    for (const rootSel of ['.billing-art', '.clinical-art', '.clinical-flow', '.clinical-doc-art', '.scotland-art']) {
+    for (const rootSel of ['.viz-stats', '.viz-flow', '.bill-wrap', '.viz-routing']) {
       const root = document.querySelector(rootSel);
       if (!root) continue;
       const walk = (el, depth) => {
@@ -131,33 +131,24 @@ async function auditAt(page, vw) {
       const r = el.getBoundingClientRect();
       return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), fs: getComputedStyle(el).fontSize };
     };
-    const col = document.querySelector('.billing-result');
-    const recovered = col?.querySelector('.billing-result__recovered strong');
-    const billingResultNumber = col && recovered
-      ? {
-          numberW: Math.round(recovered.getBoundingClientRect().width),
-          columnW: Math.round(col.getBoundingClientRect().width),
-          overColumnBy: Math.round(recovered.getBoundingClientRect().right - col.getBoundingClientRect().right),
-        }
-      : null;
-    const mapImg = document.querySelector('.scotland-map');
-    const scotlandMap = mapImg
+    const billPair = probeRect('.bill-pair');
+    const projectImg = document.querySelector('.project-shot img');
+    const projectShot = projectImg
       ? (() => {
-          const r = mapImg.getBoundingClientRect();
-          return { renderedW: Math.round(r.width), renderedH: Math.round(r.height), naturalW: mapImg.naturalWidth, naturalH: mapImg.naturalHeight };
+          const r = projectImg.getBoundingClientRect();
+          return { renderedW: Math.round(r.width), renderedH: Math.round(r.height), naturalW: projectImg.naturalWidth, naturalH: projectImg.naturalHeight };
         })()
       : null;
     const pad = (s) => {
       const el = document.querySelector(s);
       return el ? getComputedStyle(el).paddingBottom : null;
     };
-    const navA = document.querySelector('.indexrow a');
-    // Headshot must stay a true circle: rendered box square before border-radius.
-    const portraitImg = document.querySelector('.hero__portrait img');
+    const navA = document.querySelector('.nav a');
+    const portraitImg = document.querySelector('.hero figure img');
     const portraitBox = portraitImg
       ? (() => {
           const r = portraitImg.getBoundingClientRect();
-          return { renderedW: Math.round(r.width), renderedH: Math.round(r.height), squareBy: Math.round(Math.abs(r.width - r.height)) };
+          return { renderedW: Math.round(r.width), renderedH: Math.round(r.height), ratio: +(r.width / r.height).toFixed(2) };
         })()
       : null;
 
@@ -171,14 +162,13 @@ async function auditAt(page, vw) {
       lowContrast: lowContrast.slice(0, 40),
       artOverflows,
       probes: {
-        heroStatement: probeRect('.hero__statement'),
-        clinicalFlow: probeRect('.clinical-flow'),
-        billingResultColumn: probeRect('.billing-result'),
-        billingResultNumber,
-        scotlandMap,
+        heroStatement: probeRect('.hero h1'),
+        clinicalFlow: probeRect('.viz-flow'),
+        billingComparison: billPair,
+        projectShot,
         portraitBox,
         navTargetHeightPx: navA ? Math.round(navA.getBoundingClientRect().height) : null,
-        sectionBottomPaddings: { billingFeature: pad('.billing-feature'), caseNotes: pad('.case-notes'), block: pad('.block') },
+        sectionBottomPaddings: { hero: pad('.hero'), experience: pad('#experience'), projects: pad('#projects'), contact: pad('.contact') },
       },
     };
   }, { vw });
@@ -209,7 +199,7 @@ const main = async () => {
       await page.goto(BASE, { waitUntil: 'networkidle' });
       await page.waitForTimeout(200);
       results.heroClampProbes[w] = await page.evaluate(() =>
-        parseFloat(getComputedStyle(document.querySelector('.hero__statement')).fontSize)
+        parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize)
       );
       await ctx.close();
     }

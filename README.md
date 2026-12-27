@@ -88,8 +88,12 @@ Pushing to `main` on GitHub deploys the production build through Vercel. Run `np
 
 - Copy is direct, specific, and proof-led: real numbers, named employers, no filler.
 - No em dashes or en dashes in site copy; use commas, colons, or parentheses.
-- Design language: light editorial print. Uppercase monospace labels at an 11px floor,
-  hand-built CSS "paper" illustrations with deliberate rotations, cobalt and orange accents.
-  Keep intentional details (rotations, offset ring behind the portrait) intact.
+- Design language: After Dark, Forest. Charcoal ground (#0F1013) with panel surfaces (#17181D),
+  one restrained forest-green accent (#52B788) on Chivo typography. Case studies alternate
+  copy and a single panel visualisation language (stat blocks, AI pipeline, bill comparison,
+  letter routing). Keep that alternation and the single-accent palette intact.
+- Dark-only by design; no theme toggle.
+- Accessibility floor: WCAG 2.2 AA contrast, 44px touch targets on mobile, visible focus rings,
+  skip link, reduced-motion support.
 - `Stayright` keeps its lowercase `r`.
 - The canonical public domain is `flynncoutts.com`; `david.flynncoutts.com` is also valid.

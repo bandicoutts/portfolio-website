@@ -3,9 +3,9 @@ import Image from 'next/image'
 const projects = [
   {
     title: 'Stayright',
-    meta: 'stayright.vercel.app / live',
+    kicker: 'Live product · Skilled Worker visa compliance',
     description:
-      "I built Stayright after tracking my own UK visa absences in a spreadsheet. It counts days outside the country, warns when an absence approaches the settlement limit, and exports a clear travel record.",
+      'I built Stayright after tracking my own UK visa absences in a spreadsheet. It counts days outside the country, warns when an absence approaches the settlement limit, and exports a clear travel record. Designed, built and shipped by me.',
     href: 'https://stayright.vercel.app',
     cta: 'Visit Stayright',
     image: '/stayright.png',
@@ -13,7 +13,7 @@ const projects = [
   },
   {
     title: 'Halve',
-    meta: 'daily puzzle / Next.js / Supabase / Vercel',
+    kicker: 'Daily logic puzzle · Next.js / Supabase / Vercel',
     description:
       'A daily logic puzzle with one valid solution per board. I built the puzzle generator, solver and difficulty rating, along with streaks and share cards.',
     href: 'https://parity-web-rpwn.vercel.app/',
@@ -26,44 +26,41 @@ const projects = [
 
 export function Portfolio() {
   return (
-    <section className="block" id="work" aria-labelledby="projects-title">
+    <section id="projects" aria-labelledby="projects-title">
       <div className="section-head">
         <h2 id="projects-title">Projects</h2>
       </div>
 
-      <div className="projects">
-        {projects.map(project => (
-          <article
-            className={`project${project.flip ? ' project--flip' : ''}`}
-            key={project.title}
-          >
-            <div className="project__text">
-              <h3>{project.title}</h3>
-              <div className="project__meta">{project.meta}</div>
-              <p>{project.description}</p>
-              <a className="tlink" href={project.href} target="_blank" rel="noopener noreferrer">
-                {project.cta}
+      {projects.map(project => (
+        <article className={`work-row${project.flip ? ' flip' : ''}`} key={project.title}>
+          <div className="work-copy">
+            <p className="kicker">{project.kicker}</p>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <p className="project-link">
+              <a
+                className="inline-link"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.cta} <span aria-hidden="true">↗</span>
               </a>
-            </div>
+            </p>
+          </div>
+          <div className="work-viz">
             <a
-              className="project__shot"
+              className="project-shot"
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.cta}, opens in a new tab`}
             >
-              <div className="shot-frame">
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  width={960}
-                  height={600}
-                />
-              </div>
+              <Image src={project.image} alt={project.alt} width={960} height={600} sizes="(max-width: 860px) 100vw, 560px" />
             </a>
-          </article>
-        ))}
-      </div>
+          </div>
+        </article>
+      ))}
     </section>
   )
 }

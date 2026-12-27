@@ -1,21 +1,19 @@
-import type { Metadata } from "next";
-import { Schibsted_Grotesk, Spline_Sans_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Chivo } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+const chivo = Chivo({
+  variable: "--font-chivo",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "optional",
 });
 
-const splineMono = Spline_Sans_Mono({
-  variable: "--font-spline-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "optional",
-});
+export const viewport: Viewport = {
+  themeColor: "#0F1013",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://flynncoutts.com"),
@@ -76,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${schibsted.variable} ${splineMono.variable}`}>
+    <html lang="en" className={chivo.variable}>
       <body>
         {children}
         <SpeedInsights />

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { submitContact } from '@/app/actions/contact'
 
 const EMAIL_RE = /\S+@\S+\.\S+/
@@ -11,6 +11,9 @@ function ContactForm() {
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const nameRef = useRef<HTMLInputElement>(null)
+  const emailRef = useRef<HTMLInputElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
 
   const set = (key: keyof typeof form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -28,12 +31,22 @@ function ContactForm() {
     message: touched.message && !form.message.trim() ? 'Add a short message' : null,
   }
 
-  const valid = form.name.trim() && EMAIL_RE.test(form.email) && form.message.trim()
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setTouched({ name: true, email: true, message: true })
-    if (!valid) return
+
+    if (!form.name.trim()) {
+      nameRef.current?.focus()
+      return
+    }
+    if (!EMAIL_RE.test(form.email)) {
+      emailRef.current?.focus()
+      return
+    }
+    if (!form.message.trim()) {
+      messageRef.current?.focus()
+      return
+    }
 
     setSubmitting(true)
     const result = await submitContact(form)
@@ -61,7 +74,7 @@ function ContactForm() {
   }
 
   return (
-    <form className="contact__form" onSubmit={handleSubmit}>
+    <form className="contact__form" onSubmit={handleSubmit} noValidate>
       <div className="hp-field" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -75,44 +88,81 @@ function ContactForm() {
       <div className="field">
         <label htmlFor="contact-name">Name</label>
         <input
+          ref={nameRef}
+          className="input"
           id="contact-name"
+          name="name"
           value={form.name}
           onChange={set('name')}
           onBlur={blur('name')}
           autoComplete="name"
+          placeholder="Your name"
           maxLength={100}
+          required
+          aria-invalid={errors.name ? 'true' : undefined}
+          aria-describedby={errors.name ? 'contact-name-error' : undefined}
         />
-        {errors.name && <span className="field__error">{errors.name}</span>}
+        {errors.name && (
+          <span className="field__error" id="contact-name-error">
+            {errors.name}
+          </span>
+        )}
       </div>
       <div className="field">
         <label htmlFor="contact-email">Email</label>
         <input
+          ref={emailRef}
+          className="input"
           id="contact-email"
+          name="email"
           type="email"
           value={form.email}
           onChange={set('email')}
           onBlur={blur('email')}
           autoComplete="email"
+          placeholder="you@company.com"
           maxLength={254}
+          required
+          aria-invalid={errors.email ? 'true' : undefined}
+          aria-describedby={errors.email ? 'contact-email-error' : undefined}
         />
-        {errors.email && <span className="field__error">{errors.email}</span>}
+        {errors.email && (
+          <span className="field__error" id="contact-email-error">
+            {errors.email}
+          </span>
+        )}
       </div>
       <div className="field">
         <label htmlFor="contact-message">Message</label>
         <textarea
+          ref={messageRef}
+          className="input"
           id="contact-message"
-          rows={3}
+          name="message"
+          rows={5}
           value={form.message}
           onChange={set('message')}
           onBlur={blur('message')}
+          placeholder="How I can help..."
           maxLength={2000}
+          required
+          aria-invalid={errors.message ? 'true' : undefined}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
         />
-        {errors.message && <span className="field__error">{errors.message}</span>}
+        {errors.message && (
+          <span className="field__error" id="contact-message-error">
+            {errors.message}
+          </span>
+        )}
       </div>
       <button className="send" type="submit" disabled={submitting}>
         {submitting ? 'Sending...' : 'Send message'}
       </button>
-      {submitError && <p className="form__error" role="alert">{submitError}</p>}
+      {submitError && (
+        <p className="form__error" role="alert">
+          {submitError}
+        </p>
+      )}
     </form>
   )
 }
@@ -120,29 +170,26 @@ function ContactForm() {
 export function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
-      <div className="contact__inner">
-        <div className="contact__lead">
-          <h2 id="contact-title">Contact</h2>
-          <p>
-            I&apos;m looking for senior product roles in Auckland, particularly in health
-            technology, telecommunications, or B2B software. If you&apos;re hiring or know of a
-            relevant team, feel free to get in touch.
-          </p>
-          <div className="elsewhere">
-            <div>
-              <a href="https://linkedin.com/in/davidflynncoutts" target="_blank" rel="noopener noreferrer">
-                linkedin.com/in/davidflynncoutts
-              </a>
-            </div>
-            <div>
-              <a href="https://github.com/bandicoutts" target="_blank" rel="noopener noreferrer">
-                github.com/bandicoutts
-              </a>
-            </div>
-          </div>
+      <div>
+        <h2 id="contact-title">
+          Let&apos;s talk<span className="dot">.</span>
+        </h2>
+        <p className="blurb">
+          I&apos;m looking for senior product roles in Auckland, particularly in health
+          technology, telecommunications, or B2B software. If you&apos;re hiring or know of a
+          relevant team, feel free to get in touch.
+        </p>
+        <div className="links">
+          <a href="https://linkedin.com/in/davidflynncoutts" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/davidflynncoutts
+          </a>
+          <a href="https://github.com/bandicoutts" target="_blank" rel="noopener noreferrer">
+            github.com/bandicoutts
+          </a>
+          <a href="https://flynncoutts.com">flynncoutts.com</a>
         </div>
-        <ContactForm />
       </div>
+      <ContactForm />
     </section>
   )
 }
