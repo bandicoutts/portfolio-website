@@ -29,7 +29,7 @@ const projects: Project[] = [
     kicker: 'Daily logic puzzle · Next.js / Supabase / Vercel',
     description:
       'A daily logic puzzle with one valid solution per board. I built the puzzle generator, solver and difficulty rating, along with streaks and share cards.',
-    href: 'https://parity-web-rpwn.vercel.app/',
+    href: 'https://halve.flynncoutts.com/',
     cta: 'Play Halve',
     video: {
       mp4: '/halve-demo.mp4',

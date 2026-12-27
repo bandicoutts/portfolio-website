@@ -143,7 +143,7 @@
       "kind": "custom",
       "refersTo": null,
       "description": "Inline project or back link with a forest underline.",
-      "html": "<a class=\"ds-link\" href=\"https://parity-web-rpwn.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Play Halve ↗</a>",
+      "html": "<a class=\"ds-link\" href=\"https://halve.flynncoutts.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Play Halve ↗</a>",
       "css": ".ds-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #95D5B2; font: 600 15px/1.4 Chivo, sans-serif; text-decoration: none; border-bottom: 1px solid rgba(149,213,178,0.4); transition: color 0.18s ease, border-color 0.18s ease; } .ds-link:hover { color: #52B788; border-color: #52B788; } .ds-link:focus-visible { outline: 2px solid #52B788; outline-offset: 3px; border-radius: 4px; }"
     }
   ],
