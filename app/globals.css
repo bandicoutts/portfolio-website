@@ -905,6 +905,7 @@ h1 .dot,
 /* Projects */
 .project-shot {
   display: block;
+  position: relative;
   width: 100%;
   max-width: 560px;
   background: var(--panel);
@@ -916,7 +917,8 @@ h1 .dot,
 }
 
 .project-shot:hover,
-.project-shot:focus-visible {
+.project-shot:focus-visible,
+.project-shot:focus-within {
   border-color: var(--accent);
 }
 
@@ -938,10 +940,51 @@ h1 .dot,
 }
 
 .project-shot:hover img,
-.project-shot:focus-visible img,
-.project-shot:hover video,
-.project-shot:focus-visible video {
+.project-shot:focus-visible img {
   transform: scale(1.015);
+}
+
+.project-video-link {
+  display: block;
+}
+
+.project-video-link:hover video,
+.project-video-link:focus-visible video {
+  transform: scale(1.015);
+}
+
+.project-video-toggle {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(15, 16, 19, 0.82);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.project-video-toggle:hover {
+  border-color: var(--accent);
+  background: rgba(15, 16, 19, 0.94);
+}
+
+.project-video-toggle svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
 .project-meta {

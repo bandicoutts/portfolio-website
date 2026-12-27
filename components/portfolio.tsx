@@ -66,25 +66,33 @@ export function Portfolio() {
             </p>
           </div>
           <div className="work-viz">
-            <a
-              className="project-shot"
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.cta}, opens in a new tab`}
-            >
-              {project.video ? (
-                <ProjectVideo {...project.video} />
-              ) : project.image ? (
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  width={960}
-                  height={600}
-                  sizes="(max-width: 860px) 100vw, 560px"
+            {project.video ? (
+              <div className="project-shot">
+                <ProjectVideo
+                  {...project.video}
+                  href={project.href}
+                  linkLabel={`${project.cta}, opens in a new tab`}
                 />
-              ) : null}
-            </a>
+              </div>
+            ) : (
+              <a
+                className="project-shot"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.cta}, opens in a new tab`}
+              >
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    width={960}
+                    height={600}
+                    sizes="(max-width: 860px) 100vw, 560px"
+                  />
+                ) : null}
+              </a>
+            )}
           </div>
         </article>
       ))}
