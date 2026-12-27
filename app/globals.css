@@ -920,7 +920,9 @@ h1 .dot,
   border-color: var(--accent);
 }
 
-.project-shot img {
+.project-shot img,
+.project-shot video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
@@ -931,8 +933,14 @@ h1 .dot,
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.project-shot video {
+  aspect-ratio: 16 / 9;
+}
+
 .project-shot:hover img,
-.project-shot:focus-visible img {
+.project-shot:focus-visible img,
+.project-shot:hover video,
+.project-shot:focus-visible video {
   transform: scale(1.015);
 }
 

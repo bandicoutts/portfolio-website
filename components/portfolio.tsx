@@ -1,6 +1,19 @@
 import Image from 'next/image'
+import { ProjectVideo } from '@/components/project-video'
 
-const projects = [
+interface Project {
+  title: string
+  kicker: string
+  description: string
+  href: string
+  cta: string
+  alt: string
+  image?: string
+  video?: { mp4: string; webm: string; poster: string }
+  flip?: boolean
+}
+
+const projects: Project[] = [
   {
     title: 'Stayright',
     kicker: 'Live product · Skilled Worker visa compliance',
@@ -18,7 +31,11 @@ const projects = [
       'A daily logic puzzle with one valid solution per board. I built the puzzle generator, solver and difficulty rating, along with streaks and share cards.',
     href: 'https://parity-web-rpwn.vercel.app/',
     cta: 'Play Halve',
-    image: '/parity.png',
+    video: {
+      mp4: '/halve-demo.mp4',
+      webm: '/halve-demo.webm',
+      poster: '/halve-demo-poster.jpg',
+    },
     alt: 'Halve daily puzzle game',
     flip: true,
   },
@@ -56,7 +73,17 @@ export function Portfolio() {
               rel="noopener noreferrer"
               aria-label={`${project.cta}, opens in a new tab`}
             >
-              <Image src={project.image} alt={project.alt} width={960} height={600} sizes="(max-width: 860px) 100vw, 560px" />
+              {project.video ? (
+                <ProjectVideo {...project.video} />
+              ) : project.image ? (
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  width={960}
+                  height={600}
+                  sizes="(max-width: 860px) 100vw, 560px"
+                />
+              ) : null}
             </a>
           </div>
         </article>

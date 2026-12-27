@@ -56,8 +56,9 @@ Homepage copy is intentionally hardcoded in React components:
 Metadata, fonts, and Open Graph live in `app/layout.tsx`; `app/sitemap.ts` and `app/robots.ts`
 use `https://flynncoutts.com`.
 
-Static assets in `public/`: portrait (`7819-0750.jpg`), project screenshots (`stayright.png`,
-`parity.png`), the rebuilt Scotland locator SVG (`scotland-locator.svg`), the downloadable CV, and
+Static assets in `public/`: portrait (`7819-0750.jpg`), Stayright screenshot (`stayright.png`),
+Halve demo clip (`halve-demo.mp4`, `halve-demo.webm`) with its poster (`halve-demo-poster.jpg`),
+the rebuilt Scotland locator SVG (`scotland-locator.svg`), the downloadable CV, and
 the social share image.
 
 ## Visual QA harness

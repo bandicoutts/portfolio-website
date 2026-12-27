@@ -32,7 +32,7 @@ Evaluated in a quick scan on desktop or mobile, often in parallel with a CV. The
 - No em dashes or en dashes in site copy; use commas, colons or parentheses.
 - `Stayright` keeps its lowercase `r`. The second project is `Halve` (formerly referenced as Parity).
 - Target audience and framing are Auckland, New Zealand.
-- Existing assets: portrait `public/7819-0750.jpg`, project screenshots `public/stayright.png` and `public/parity.png`, `public/scotland-locator.svg`, CV PDF, Open Graph image `public/og.jpg`, favicon.
+- Existing assets: portrait `public/7819-0750.jpg`, Stayright screenshot `public/stayright.png`, Halve looping demo video `public/halve-demo.mp4` / `public/halve-demo.webm` with poster `public/halve-demo-poster.jpg`, `public/scotland-locator.svg`, CV PDF, Open Graph image `public/og.jpg`, favicon.
 - Open decision: the site is being rebuilt around a dark-only visual world (the approved After Dark, Forest comp), replacing the incumbent light editorial look; no light theme is planned.
 
 ## Brand Commitments
