@@ -1,6 +1,7 @@
-# David Flynn-Coutts, Senior Product Manager
+# flynncoutts.com
 
-Personal portfolio at [flynncoutts.com](https://flynncoutts.com), also served at
+Personal portfolio for **David Flynn-Coutts**, Senior Product Manager. Live at
+[flynncoutts.com](https://flynncoutts.com), also served at
 [david.flynncoutts.com](https://david.flynncoutts.com).
 
 A single-page, editorial portfolio for senior product roles in Auckland. It opens with a direct
@@ -8,15 +9,28 @@ headline and origin story, four case studies in deliberate order (NHS Scotland d
 clinical AI, One NZ billing, GP integrations), a four-role experience timeline, two shipped side
 projects, and a contact form.
 
+## What's on the page
+
+- **Case studies** with hand-drawn diagrams and quantified outcomes
+- **Experience timeline** across NHS health tech, clinical AI and telecommunications
+- **Projects:** Stayright (static screenshot) and Halve (a muted, looping product demo video with
+  a Play/Pause control that respects `prefers-reduced-motion`)
+- **Contact form** with honeypot and length caps, sending via Resend from a server action
+- **Blog route** ready for future posts (`data/blog-posts.ts`)
+- **Accessibility:** WCAG 2.2 AA contrast, visible focus rings, 44px mobile touch targets, skip
+  link, reduced-motion support, and `sitemap.xml` / `robots.txt`
+
 ## Tech
 
 - Next.js 15 (App Router), React 19, TypeScript
 - Hand-written CSS: one stylesheet (`app/globals.css`), no CSS framework
-- Resend for the contact form (honeypot + length caps, sent via a server action)
+- Resend for the contact form (sent via a server action)
 - Vercel Speed Insights
 - Deployed on Vercel
 
 ## Getting started
+
+Requires Node.js 20+ and npm.
 
 ```bash
 npm install
@@ -26,9 +40,10 @@ npm run dev      # http://localhost:3000
 Other scripts:
 
 ```bash
-npm run build    # production build
-npm run start    # serve the production build
-npm run lint     # ESLint
+npm run build       # production build
+npm run start       # serve the production build
+npm run lint        # ESLint
+npm run typecheck   # TypeScript check
 ```
 
 ## Environment
@@ -50,6 +65,7 @@ Homepage copy is intentionally hardcoded in React components:
 - `components/case-notes.tsx` - the four case studies (Scotland, clinical AI, billing, GP integrations) and their illustrative diagrams
 - `components/experience.tsx` - the four-role experience timeline
 - `components/portfolio.tsx` - Stayright and Halve project cards
+- `components/project-video.tsx` - muted looping demo video with Play/Pause and reduced-motion handling
 - `components/contact.tsx` - contact section and form
 - `components/navigation.tsx`, `components/footer.tsx` - masthead and footer
 
@@ -82,8 +98,12 @@ while that array is empty, `/blog` shows an empty state and post URLs stay out o
 
 ## Deployment
 
-Pushing to `main` on GitHub deploys the production build through Vercel. Run `npm run lint` and
-`npm run build` before pushing meaningful changes.
+Pushing to `main` on GitHub deploys the production build through Vercel. Run `npm run typecheck`,
+`npm run lint`, and `npm run build` before pushing meaningful changes.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## Conventions
 
